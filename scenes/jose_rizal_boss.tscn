@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://buxj46r6qg2x5" path="res://assets/img/boss/JoseRizalStrike.png" id="4_edgye"]
 [ext_resource type="Script" uid="uid://c8gnedhqxs248" path="res://scenes/finite_state_machine.gd" id="5_08see"]
 [ext_resource type="Script" uid="uid://lociprh7ivq0" path="res://scenes/idle.gd" id="7_edgye"]
+[ext_resource type="Script" uid="uid://ba6wn7hlyqgrp" path="res://scenes/prepare.gd" id="8_k22qt"]
+[ext_resource type="Script" uid="uid://bg1bdevidox2" path="res://scenes/strike.gd" id="9_7m7ql"]
+[ext_resource type="PackedScene" uid="uid://b7ipc16c5rn4p" path="res://scenes/bullet.tscn" id="10_7m7ql"]
+[ext_resource type="Script" uid="uid://ccnpwhcomnojv" path="res://scenes/cooldown.gd" id="10_vkyx2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wealt"]
 atlas = ExtResource("1_245qf")
@@ -162,8 +166,8 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_etbpo")
 }],
-"loop": 1,
-"name": &"cooldown",
+"loop": 0,
+"name": &"Cooldown",
 "speed": 5.0
 }, {
 "frames": [{
@@ -186,7 +190,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_r5iuu")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"Idle",
 "speed": 5.0
 }, {
 "frames": [{
@@ -217,8 +221,8 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d8y62")
 }],
-"loop": 1,
-"name": &"prepare",
+"loop": 0,
+"name": &"Prepare",
 "speed": 5.0
 }, {
 "frames": [{
@@ -244,7 +248,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_ukjrf")
 }],
 "loop": 1,
-"name": &"strike",
+"name": &"Strike",
 "speed": 5.0
 }]
 
@@ -256,10 +260,8 @@ script = ExtResource("1_uy6c8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1614850108]
 sprite_frames = SubResource("SpriteFrames_6qrnp")
-animation = &"idle"
-autoplay = "idle"
-frame = 4
-frame_progress = 0.31591994
+animation = &"Strike"
+autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=536533948]
 position = Vector2(12, 2)
@@ -280,8 +282,17 @@ script = ExtResource("5_08see")
 [node name="Idle" type="Node2D" parent="FiniteStateMachine" unique_id=961394562]
 script = ExtResource("7_edgye")
 
-[node name="Strike" type="Node2D" parent="FiniteStateMachine" unique_id=331992581]
-
 [node name="Prepare" type="Node2D" parent="FiniteStateMachine" unique_id=537488900]
+script = ExtResource("8_k22qt")
+
+[node name="Strike" type="Node2D" parent="FiniteStateMachine" unique_id=331992581]
+script = ExtResource("9_7m7ql")
+bullet_node = ExtResource("10_7m7ql")
+
+[node name="Timer" type="Timer" parent="FiniteStateMachine/Strike" unique_id=1474201376]
+wait_time = 0.75
 
 [node name="Cooldown" type="Node2D" parent="FiniteStateMachine" unique_id=1649951687]
+script = ExtResource("10_vkyx2")
+
+[connection signal="timeout" from="FiniteStateMachine/Strike/Timer" to="FiniteStateMachine/Strike" method="_on_timer_timeout"]

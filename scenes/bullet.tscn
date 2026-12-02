@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b7ipc16c5rn4p"]
+
+[ext_resource type="Script" uid="uid://dvpub1pkhtotf" path="res://bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://fpkq3n2i85q0" path="res://assets/img/boss/Feather.png" id="2_l5glv"]
+
+[node name="Bullet" type="Area2D" unique_id=101400429]
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921138911]
+rotation = -1.5707964
+texture = ExtResource("2_l5glv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1950119195]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]
