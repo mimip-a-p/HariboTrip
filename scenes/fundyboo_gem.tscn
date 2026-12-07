@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://blaw20cp5h3al"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_5qntq"]
+[ext_resource type="Texture2D" uid="uid://cwf55qu46rxui" path="res://assets/img/collect/FundybooGem.png" id="2_w36gn"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_5qntq")]
+
+[node name="Gem" parent="." index="0" unique_id=254052637]
+texture = ExtResource("2_w36gn")

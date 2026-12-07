@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://od6pgmulljwc" path="res://scenes/player.tscn" id="4_pa8r4"]
 [ext_resource type="PackedScene" uid="uid://ccbhvw3ow1f8k" path="res://scenes/next_level.tscn" id="5_4nkto"]
 [ext_resource type="PackedScene" uid="uid://b7nuy03wn2prf" path="res://scenes/piso.tscn" id="6_fcfvj"]
-[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="7_pa8r4"]
+[ext_resource type="PackedScene" uid="uid://bvtmuixf3kgas" path="res://scenes/siborg_gem.tscn" id="9_2y5yt"]
 [ext_resource type="PackedScene" uid="uid://deoxmp7lu5qll" path="res://scenes/traffic_cone.tscn" id="9_e3sih"]
+[ext_resource type="PackedScene" uid="uid://bxiyjjjdsvwpn" path="res://scenes/honeydroid_gem.tscn" id="10_2os1m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypoqj"]
 texture = ExtResource("3_fcfvj")
@@ -124,9 +125,6 @@ text = "SCORE: 0"
 label_settings = SubResource("LabelSettings_6qrnp")
 metadata/_edit_use_anchors_ = true
 
-[node name="Gem" parent="." unique_id=1243147824 instance=ExtResource("7_pa8r4")]
-position = Vector2(572, 218)
-
 [node name="StartPosition" type="Marker2D" parent="." unique_id=1440845000]
 position = Vector2(-438, 80)
 
@@ -165,3 +163,9 @@ scale = Vector2(0.99999887, 0.99999887)
 
 [node name="TrafficCone" parent="Obstacle" unique_id=1941651107 instance=ExtResource("9_e3sih")]
 position = Vector2(1347, 231.00002)
+
+[node name="BaseGem" parent="." unique_id=1243147824 instance=ExtResource("9_2y5yt")]
+position = Vector2(572, 223)
+
+[node name="BaseGem2" parent="." unique_id=215851947 instance=ExtResource("10_2os1m")]
+position = Vector2(888, 189)

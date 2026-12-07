@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://clgpk0ye0p6mh"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_7dgh0"]
+[ext_resource type="Texture2D" uid="uid://deg2tp1khrl5x" path="res://assets/img/collect/PopstronGem.png" id="2_a642d"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_7dgh0")]
+
+[node name="Gem" parent="." index="0" unique_id=254052637]
+texture = ExtResource("2_a642d")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bxiyjjjdsvwpn"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_2d11w"]
+[ext_resource type="Texture2D" uid="uid://dabtgwi32yqtg" path="res://assets/img/collect/HoneydroidGem.png" id="2_nbe8v"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_2d11w")]
+
+[node name="Gem" parent="." index="0" unique_id=254052637]
+texture = ExtResource("2_nbe8v")

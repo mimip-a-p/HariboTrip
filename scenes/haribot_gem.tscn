@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cthrapqaa3ubs"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_iu15f"]
+[ext_resource type="Texture2D" uid="uid://v03s38nh4dgq" path="res://assets/img/collect/HaribotGem.png" id="2_3o1o2"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_iu15f")]
+
+[node name="Gem" parent="." index="0" unique_id=254052637]
+texture = ExtResource("2_3o1o2")

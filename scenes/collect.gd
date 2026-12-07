@@ -1,6 +1,13 @@
 extends Node
 
-const FILLED_GEM = preload("res://assets/img/collect/SiborgGem.png")
+const FILLED_GEMS : Array[Texture2D] = [
+	preload("res://assets/img/collect/SiborgGem.png"),
+	preload("res://assets/img/collect/HoneydroidGem.png"),
+	preload("res://assets/img/collect/BabyBusterGem.png"),
+	preload("res://assets/img/collect/PopstronGem.png"),
+	preload("res://assets/img/collect/HaribotGem.png"),
+	preload("res://assets/img/collect/FundybooGem.png")
+]
 const POINTS_PER_SECOND : float = 10.0
 
 var score_counter = 0
@@ -47,7 +54,5 @@ func set_score(new_score_count: int) -> void:
 func add_gem_to_bar() -> void:
 	if gems_collected >= gem_list.size():
 		return
-			
-
-	gem_list[gems_collected].texture = FILLED_GEM
+	gem_list[gems_collected].texture = FILLED_GEMS[gems_collected % FILLED_GEMS.size()]
 	gems_collected += 1

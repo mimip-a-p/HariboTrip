@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bvtmuixf3kgas"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_kj10q"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_kj10q")]

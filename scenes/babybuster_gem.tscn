@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cg6fbwrfywpgv"]
+
+[ext_resource type="PackedScene" uid="uid://bccsxrtibqqr0" path="res://scenes/gem.tscn" id="1_06vac"]
+[ext_resource type="Texture2D" uid="uid://u3av5mw08efh" path="res://assets/img/collect/BabyBusterGem.png" id="2_xr4jt"]
+
+[node name="BaseGem" unique_id=1243147824 instance=ExtResource("1_06vac")]
+
+[node name="Gem" parent="." index="0" unique_id=254052637]
+texture = ExtResource("2_xr4jt")
