@@ -8,7 +8,7 @@ class_name StrikeState
 func enter():
 	super.enter()
 	timer.start()
-	
+
 func exit():
 	super.exit()
 	timer.stop()
@@ -19,11 +19,11 @@ func transition():
 
 func _on_timer_timeout() -> void:
 	strike()
-	
+
 func strike():
 	var bullet = bullet_node.instantiate()
-	
-	bullet.position = global_position
-	bullet.direction = (player.global_position - global_position).normalized()
-	
+
+	bullet.global_position = owner.global_position + Vector2(-65, -60)
+	bullet.direction = (player.global_position - bullet.global_position).normalized()
+
 	get_tree().current_scene.call_deferred("add_child", bullet)

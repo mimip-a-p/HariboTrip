@@ -295,4 +295,7 @@ wait_time = 0.75
 [node name="Cooldown" type="Node2D" parent="FiniteStateMachine" unique_id=1649951687]
 script = ExtResource("10_vkyx2")
 
+[node name="ShootPoint" type="Marker2D" parent="." unique_id=132281454]
+position = Vector2(-46, -54)
+
 [connection signal="timeout" from="FiniteStateMachine/Strike/Timer" to="FiniteStateMachine/Strike" method="_on_timer_timeout"]
