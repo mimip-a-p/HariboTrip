@@ -14,6 +14,10 @@ config/name="HariboTripGame"
 run/main_scene="uid://ph6g8641c4p7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+TransitionScreen="*uid://38k7bxbnphq0"
+
 [display]
 
 window/size/viewport_width=640
