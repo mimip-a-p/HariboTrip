@@ -7,9 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://od6pgmulljwc" path="res://scenes/player.tscn" id="4_pa8r4"]
 [ext_resource type="PackedScene" uid="uid://ccbhvw3ow1f8k" path="res://scenes/next_level.tscn" id="5_4nkto"]
 [ext_resource type="PackedScene" uid="uid://b7nuy03wn2prf" path="res://scenes/piso.tscn" id="6_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://cg6fbwrfywpgv" path="res://scenes/babybuster_gem.tscn" id="8_7gny6"]
+[ext_resource type="PackedScene" uid="uid://blaw20cp5h3al" path="res://scenes/fundyboo_gem.tscn" id="9_2aecg"]
 [ext_resource type="PackedScene" uid="uid://bvtmuixf3kgas" path="res://scenes/siborg_gem.tscn" id="9_2y5yt"]
 [ext_resource type="PackedScene" uid="uid://deoxmp7lu5qll" path="res://scenes/traffic_cone.tscn" id="9_e3sih"]
 [ext_resource type="PackedScene" uid="uid://bxiyjjjdsvwpn" path="res://scenes/honeydroid_gem.tscn" id="10_2os1m"]
+[ext_resource type="PackedScene" uid="uid://cthrapqaa3ubs" path="res://scenes/haribot_gem.tscn" id="10_6dial"]
+[ext_resource type="PackedScene" uid="uid://clgpk0ye0p6mh" path="res://scenes/popstron_gem.tscn" id="12_7nomh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypoqj"]
 texture = ExtResource("3_fcfvj")
@@ -82,10 +86,22 @@ sources/0 = SubResource("TileSetAtlasSource_ypoqj")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2y5yt"]
 scenes/1/scene = ExtResource("6_fcfvj")
+scenes/2/scene = ExtResource("8_7gny6")
+scenes/3/scene = ExtResource("9_2aecg")
+scenes/4/scene = ExtResource("10_6dial")
+scenes/5/scene = ExtResource("10_2os1m")
+scenes/6/scene = ExtResource("12_7nomh")
+scenes/7/scene = ExtResource("9_2y5yt")
 
 [sub_resource type="TileSet" id="TileSet_xoxrf"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetScenesCollectionSource_2y5yt")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2aecg"]
+scenes/1/scene = ExtResource("9_e3sih")
+
+[sub_resource type="TileSet" id="TileSet_7vwvp"]
+sources/0 = SubResource("TileSetScenesCollectionSource_2aecg")
 
 [node name="Level" type="Node2D" unique_id=569494804]
 script = ExtResource("1_5xbjy")
@@ -138,21 +154,85 @@ position = Vector2(-438, 80)
 [node name="EndPosition" type="Marker2D" parent="." unique_id=537812174]
 position = Vector2(7554, 2)
 
-[node name="Obstacle" type="Node2D" parent="." unique_id=1634445620]
-
-[node name="TrafficCone" parent="Obstacle" unique_id=1941651107 instance=ExtResource("9_e3sih")]
-position = Vector2(1347, 231.00002)
-
-[node name="BaseGem" parent="." unique_id=1243147824 instance=ExtResource("9_2y5yt")]
-position = Vector2(572, 223)
-
-[node name="BaseGem2" parent="." unique_id=215851947 instance=ExtResource("10_2os1m")]
-position = Vector2(888, 189)
-
-[node name="Piso" type="TileMapLayer" parent="." unique_id=69782830]
-position = Vector2(0, 12)
-tile_map_data = PackedByteArray("AAAGAAgAAAAAAAAAAQAHAAgAAAAAAAAAAQA=")
+[node name="PisoGem" type="TileMapLayer" parent="." unique_id=69782830]
+position = Vector2(10, 12)
+tile_map_data = PackedByteArray("AAAWAAgAAAAAAAAAAQAXAAgAAAAAAAAAAQAYAAgAAAAAAAAAAQAjAAMAAAAAAAAAAQAhAAMAAAAAAAAAAQAeAAUAAAAAAAAAAQAdAAUAAAAAAAAAAQAcAAUAAAAAAAAAAQAbAAUAAAAAAAAAAQAiAAMAAAAAAAAAAQAnAAYAAAAAAAAAAQAoAAYAAAAAAAAAAQApAAYAAAAAAAAAAQAqAAYAAAAAAAAAAQAvAAgAAAAAAAAAAQAwAAgAAAAAAAAAAQAxAAgAAAAAAAAAAQAyAAgAAAAAAAAAAQA7AAUAAAAAAAAAAQA6AAUAAAAAAAAAAQBSAAYAAAAAAAAAAgBTAAYAAAAAAAAAAQBUAAYAAAAAAAAAAQBZAAgAAAAAAAAAAQBaAAgAAAAAAAAAAQBbAAgAAAAAAAAAAQBfAAgAAAAAAAAAAQBgAAgAAAAAAAAAAQBkAAgAAAAAAAAAAQBlAAgAAAAAAAAAAQBqAAYAAAAAAAAAAQBrAAYAAAAAAAAAAQBsAAYAAAAAAAAAAQBvAAYAAAAAAAAAAQBwAAYAAAAAAAAAAQBxAAYAAAAAAAAAAQB0AAYAAAAAAAAAAQB1AAYAAAAAAAAAAQB5AAYAAAAAAAAAAQB6AAYAAAAAAAAABgB/AAQAAAAAAAAAAQCAAAQAAAAAAAAAAQCEAAQAAAAAAAAAAQCJAAIAAAAAAAAAAQCKAAIAAAAAAAAAAQCLAAIAAAAAAAAAAQCSAAUAAAAAAAAAAQCTAAUAAAAAAAAAAQCnAAYAAAAAAAAAAQCoAAYAAAAAAAAAAQCtAAQAAAAAAAAAAQCuAAQAAAAAAAAAAQCvAAQAAAAAAAAAAQCwAAQAAAAAAAAAAQCxAAQAAAAAAAAAAQC1AAYAAAAAAAAAAQC2AAYAAAAAAAAAAQC3AAYAAAAAAAAAAQC6AAYAAAAAAAAAAQC7AAYAAAAAAAAAAQDEAAIAAAAAAAAAAQDFAAIAAAAAAAAAAQDVAAQAAAAAAAAAAQDWAAQAAAAAAAAAAQDXAAQAAAAAAAAAAQDZAAQAAAAAAAAAAQARAAYAAAAAAAAABwAtAAcAAAAAAAAABQCgAAYAAAAAAAAABADRAAIAAAAAAAAAAwA=")
 tile_set = SubResource("TileSet_xoxrf")
 
-[connection signal="body_entered" from="Piso/Piso" to="Piso/Piso" method="_on_body_entered"]
-[connection signal="body_entered" from="Piso/@Area2D@51888" to="Piso/@Area2D@51888" method="_on_body_entered"]
+[node name="Obstacle" type="TileMapLayer" parent="." unique_id=2144433134]
+position = Vector2(10, -1)
+tile_map_data = PackedByteArray("AABnABIAAAAAAAAAAQCwAQoAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_7vwvp")
+
+[connection signal="body_entered" from="PisoGem/Piso" to="PisoGem/Piso" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66800" to="PisoGem/@Area2D@66800" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66801" to="PisoGem/@Area2D@66801" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66802" to="PisoGem/@Area2D@66802" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66803" to="PisoGem/@Area2D@66803" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66804" to="PisoGem/@Area2D@66804" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66805" to="PisoGem/@Area2D@66805" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66806" to="PisoGem/@Area2D@66806" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66807" to="PisoGem/@Area2D@66807" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66808" to="PisoGem/@Area2D@66808" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66809" to="PisoGem/@Area2D@66809" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66810" to="PisoGem/@Area2D@66810" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66811" to="PisoGem/@Area2D@66811" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66812" to="PisoGem/@Area2D@66812" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66813" to="PisoGem/@Area2D@66813" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66814" to="PisoGem/@Area2D@66814" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66815" to="PisoGem/@Area2D@66815" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66816" to="PisoGem/@Area2D@66816" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66817" to="PisoGem/@Area2D@66817" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66818" to="PisoGem/@Area2D@66818" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/BaseGem" to="PisoGem/BaseGem" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66819" to="PisoGem/@Area2D@66819" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66820" to="PisoGem/@Area2D@66820" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66821" to="PisoGem/@Area2D@66821" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66822" to="PisoGem/@Area2D@66822" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66823" to="PisoGem/@Area2D@66823" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66824" to="PisoGem/@Area2D@66824" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66825" to="PisoGem/@Area2D@66825" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66826" to="PisoGem/@Area2D@66826" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66827" to="PisoGem/@Area2D@66827" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66828" to="PisoGem/@Area2D@66828" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66829" to="PisoGem/@Area2D@66829" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66830" to="PisoGem/@Area2D@66830" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66831" to="PisoGem/@Area2D@66831" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66832" to="PisoGem/@Area2D@66832" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66833" to="PisoGem/@Area2D@66833" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66834" to="PisoGem/@Area2D@66834" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66835" to="PisoGem/@Area2D@66835" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66836" to="PisoGem/@Area2D@66836" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66837" to="PisoGem/@Area2D@66837" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66838" to="PisoGem/@Area2D@66838" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66839" to="PisoGem/@Area2D@66839" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66840" to="PisoGem/@Area2D@66840" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66841" to="PisoGem/@Area2D@66841" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66842" to="PisoGem/@Area2D@66842" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66843" to="PisoGem/@Area2D@66843" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66844" to="PisoGem/@Area2D@66844" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66845" to="PisoGem/@Area2D@66845" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66846" to="PisoGem/@Area2D@66846" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66847" to="PisoGem/@Area2D@66847" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66848" to="PisoGem/@Area2D@66848" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66849" to="PisoGem/@Area2D@66849" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66850" to="PisoGem/@Area2D@66850" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66851" to="PisoGem/@Area2D@66851" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66852" to="PisoGem/@Area2D@66852" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66853" to="PisoGem/@Area2D@66853" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66854" to="PisoGem/@Area2D@66854" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66855" to="PisoGem/@Area2D@66855" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66856" to="PisoGem/@Area2D@66856" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66857" to="PisoGem/@Area2D@66857" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66858" to="PisoGem/@Area2D@66858" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66859" to="PisoGem/@Area2D@66859" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66860" to="PisoGem/@Area2D@66860" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66861" to="PisoGem/@Area2D@66861" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66862" to="PisoGem/@Area2D@66862" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66863" to="PisoGem/@Area2D@66863" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66864" to="PisoGem/@Area2D@66864" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66865" to="PisoGem/@Area2D@66865" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66866" to="PisoGem/@Area2D@66866" method="_on_body_entered"]
+[connection signal="body_entered" from="PisoGem/@Area2D@66867" to="PisoGem/@Area2D@66867" method="_on_body_entered"]
+[connection signal="body_entered" from="Obstacle/TrafficCone" to="Obstacle/TrafficCone" method="_on_body_entered"]
+[connection signal="body_entered" from="Obstacle/@Area2D@66799" to="Obstacle/@Area2D@66799" method="_on_body_entered"]
