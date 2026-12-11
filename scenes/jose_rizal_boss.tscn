@@ -270,6 +270,7 @@ shape = SubResource("RectangleShape2D_6qrnp")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1490601496]
 
 [node name="debug" type="Label" parent="." unique_id=715197616]
+visible = false
 offset_left = -10.0
 offset_top = -132.0
 offset_right = 30.0
