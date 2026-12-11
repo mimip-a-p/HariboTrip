@@ -24,6 +24,6 @@ func strike():
 	var bullet = bullet_node.instantiate()
 
 	bullet.global_position = owner.global_position + Vector2(-65, -60)
-	bullet.direction = (player.global_position - bullet.global_position).normalized()
+	bullet.direction = Vector2.LEFT
 
 	get_tree().current_scene.call_deferred("add_child", bullet)
